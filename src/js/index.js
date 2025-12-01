@@ -1,14 +1,14 @@
-// let count = 0;
+let count = 0;
 
-// const intervalId = setInterval(() => {
-//   count++;
-//   alert(`Повідомлення №${count}`);
+const intervalId = setInterval(() => {
+  count++;
+  alert(`Повідомлення №${count}`);
 
-//   if (count === 5) {
-//     clearInterval(intervalId);
-//     alert("Інтервал зупинено.");
-//   }
-// }, 1000);
+  if (count === 5) {
+    clearInterval(intervalId);
+    alert("Інтервал зупинено.");
+  }
+}, 1000);
 
 
 

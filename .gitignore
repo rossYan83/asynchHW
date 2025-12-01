@@ -1,18 +1,24 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# Parcel build output
+dist/
+.parcel-cache/
 
-# Other files and folders
-.settings/
+# Node modules
+node_modules/
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# Environment variables
+.env
+.env.*.local
+
+# Optional OS / editor files
+.DS_Store
+Thumbs.db
+
+# IDE folders
+.vscode/
+.idea/

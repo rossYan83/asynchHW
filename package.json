@@ -1,0 +1,20 @@
+{
+  "name": "asynchhw",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://rossyan83.github.io/asynchHW/",
+  "scripts": {
+    "start": "parcel index.html",
+    "build": "parcel build index.html --public-url ./asynchHW/",
+    "deploy": "gh-pages -d dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "parcel": "^2.16.1"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./src/style/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <ul class="taska">
+        <li class="task-1">
+            <div class="ball js-ball"></div>
+        </li>
+        <li class="task-2">
+           <div class="info">
+        <div class="score">Очки: <span id="score">0</span></div>
+        <div class="timer">Час: <span id="timer">30</span></div>
+        <button id="startBtn">Старт</button>
+    </div>
+    
+    <div class="game-area" id="gameArea"></div>
+    
+    <div class="game-over" id="gameOver">
+        <p>Гра закінчена! Очки: <span id="finalScore">0</span></p>
+        <button id="restartBtn">Ще раз</button>
+    </div>
+        </li>
+    </ul>
+ <input id="timeInput" type="number" placeholder="Enter seconds" min="1" />
+  <button id="startTimeout">Start (setTimeout)</button>
+  <button id="cancelTimeout" disabled>Cancel</button>
+  <p id="message"></p>
+
+  <script>
+    let timeoutId = null;
+
+    document.getElementById('startTimeout').addEventListener('click', () => {
+      const input = document.getElementById('timeInput').value;
+      const seconds = parseInt(input, 10);
+
+      if (!Number.isInteger(seconds) || seconds <= 0) {
+        alert('Please enter a positive integer number of seconds.');
+        return;
+      }
+
+      // disable start while running
+      document.getElementById('startTimeout').disabled = true;
+      document.getElementById('cancelTimeout').disabled = false;
+      document.getElementById('message').textContent = `Timer set for ${seconds} second(s)...`;
+
+      timeoutId = setTimeout(() => {
+        document.getElementById('message').textContent = `Time's up! ${seconds} second(s) passed.`;
+        document.getElementById('startTimeout').disabled = false;
+        document.getElementById('cancelTimeout').disabled = true;
+        timeoutId = null;
+      }, seconds * 1000);
+    });
+
+    document.getElementById('cancelTimeout').addEventListener('click', () => {
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+        document.getElementById('message').textContent = 'Timer cancelled.';
+        document.getElementById('startTimeout').disabled = false;
+        document.getElementById('cancelTimeout').disabled = true;
+      }
+    });
+  </script>
+
+    <script type="module" src="./src/js/index.js"></script>
+</body>
+</html>

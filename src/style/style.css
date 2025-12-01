@@ -1,0 +1,64 @@
+  body {
+    margin: 0;
+  }
+
+.ball{
+    width: 50px;
+    height: 50px;
+    background-color: red;
+    border-radius: 50%;
+    margin: 0 auto;
+    box-shadow: 2px 2px 5px grey;
+}
+
+
+li{
+    list-style: none;
+}
+        .info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score, .timer {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 10px 30px;
+            cursor: pointer;
+        }
+
+        .game-area {
+            width: 600px;
+            height: 400px;
+            background: white;
+            border: 2px solid #333;
+            margin: 0 auto;
+        }
+
+        .ball {
+            width: 50px;
+            height: 50px;
+            background: red;
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+        }
+
+        .game-over {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .game-area {
+                width: 90vw;
+                height: 300px;
+            }
+        }
+

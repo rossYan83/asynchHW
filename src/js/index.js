@@ -1,3 +1,4 @@
+
 let count = 0;
 
 const intervalId = setInterval(() => {
@@ -11,11 +12,13 @@ const intervalId = setInterval(() => {
 }, 1000);
 
 
-
 let growing = true;
 let size = 50;
 
 setInterval(() => {
+  const ball = document.querySelector('.ball');
+  if (!ball) return;
+
   if (growing) {
     size += 5;
     if (size >= 120) growing = false;
@@ -23,18 +26,16 @@ setInterval(() => {
     size -= 5;
     if (size <= 50) growing = true;
   }
-  const ball = document.querySelector('.ball');
+
   ball.style.width = size + "px";
   ball.style.height = size + "px";
 }, 100);
 
+
 let score = 0;
 let timeLeft = 30;
-let gameInterval = null;
 let timerInterval = null;
-let isGameActive = false
-
-
+let isGameActive = false;
 
 const scoreEl = document.getElementById('score');
 const timerEl = document.getElementById('timer');
@@ -44,14 +45,18 @@ const gameArea = document.getElementById('gameArea');
 const gameOver = document.getElementById('gameOver');
 const finalScoreEl = document.getElementById('finalScore');
 
+
 function createBall() {
+  if (!isGameActive) return;
+
   const existingBall = document.querySelector('.ball');
-  if (existingBall) {
-    existingBall.remove();
-  }
+  if (existingBall) existingBall.remove();
 
   const ball = document.createElement('div');
   ball.className = 'ball';
+
+  size = 50;
+  growing = true;
 
   const maxX = gameArea.clientWidth - 50;
   const maxY = gameArea.clientHeight - 50;
@@ -71,6 +76,8 @@ function createBall() {
 
 
 function startGame() {
+  clearInterval(timerInterval);
+
   score = 0;
   timeLeft = 30;
   isGameActive = true;
@@ -81,7 +88,6 @@ function startGame() {
   gameOver.style.display = 'none';
 
   createBall();
-  gameInterval = setInterval(createBall, 1500);
 
   timerInterval = setInterval(() => {
     timeLeft--;
@@ -93,9 +99,9 @@ function startGame() {
   }, 1000);
 }
 
+
 function endGame() {
   isGameActive = false;
-  clearInterval(gameInterval);
   clearInterval(timerInterval);
 
   const ball = document.querySelector('.ball');
@@ -105,9 +111,7 @@ function endGame() {
   gameOver.style.display = 'block';
   startBtn.style.display = 'inline-block';
 }
+
+
 startBtn.addEventListener('click', startGame);
 restartBtn.addEventListener('click', startGame);
-
-
-
-
